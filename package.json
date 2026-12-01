@@ -1,0 +1,11 @@
+{
+  "name": "sadna-kenes2026",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^6.1.2"
+  }
+}

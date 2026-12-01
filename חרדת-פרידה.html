@@ -179,6 +179,34 @@
     details > div{display:block}
     body{background:#fff}
   }
+
+  /* ===== Comments ===== */
+  .c-form{display:grid;gap:6px;margin-top:var(--s-3)}
+  .c-form label{font-weight:700;font-size:.95rem}
+  .c-opt{font-weight:400;color:var(--ink-soft)}
+  .c-form input,.c-form textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);
+    border-radius:var(--r-sm);padding:10px 12px;margin-bottom:var(--s-2);width:100%;box-sizing:border-box}
+  .c-form textarea{resize:vertical;min-height:110px}
+  .c-form input:focus-visible,.c-form textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--accent)}
+  .c-hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+  .c-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+  .c-send{font:inherit;font-weight:700;min-height:44px;padding:8px 26px;border:none;border-radius:var(--r-pill);
+    background:var(--accent);color:var(--on-accent);cursor:pointer}
+  .c-send:hover{filter:brightness(1.08)}
+  .c-send:disabled{opacity:.6;cursor:wait}
+  .c-send:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .c-status{margin:0;color:var(--ink-soft);font-size:.95rem}
+  .c-status.err{color:var(--warm);font-weight:700}
+  .c-note{margin:var(--s-1) 0 0;font-size:.85rem;color:var(--ink-soft)}
+  .c-list{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-2)}
+  .c-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-3) var(--s-4)}
+  .c-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-1);margin-bottom:4px}
+  .c-meta b{color:var(--accent)}
+  .c-meta time{font-size:.85rem;color:var(--ink-soft)}
+  .c-item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .c-del{margin-inline-start:auto;font:inherit;font-size:.85rem;background:none;border:1px solid var(--warm);
+    color:var(--warm);border-radius:var(--r-pill);padding:2px 12px;cursor:pointer}
+  .c-empty{color:var(--ink-soft);margin-top:var(--s-3)}
 </style>
 </head>
 <body>
@@ -209,6 +237,7 @@
     <li><a href="#help">איך עוזרים</a></li>
     <li><a href="#treatment">טיפול</a></li>
     <li><a href="#faq">שאלות נפוצות</a></li>
+    <li><a href="#comments">תגובות</a></li>
   </ol>
 </nav>
 
@@ -422,6 +451,31 @@
     <div>כן. אצל מבוגרים היא מתבטאת בדאגה מוגזמת לבני משפחה, קושי להיות לבד או צורך תמידי לדעת היכן נמצאים הקרובים. גם אצל מבוגרים היא מגיבה היטב לטיפול.</div></details>
 </section>
 
+<section id="comments" aria-labelledby="h-comments">
+  <span class="num">08</span>
+  <h2 id="h-comments">תגובות</h2>
+  <p>רוצים לשתף חוויה, לשאול או להוסיף? כתבו כאן. התגובות גלויות לכל מי שנכנס לדף.</p>
+
+  <form class="card c-form" id="commentForm" novalidate>
+    <label for="cName">שם <span class="c-opt">(לא חובה)</span></label>
+    <input id="cName" name="name" type="text" maxlength="60" autocomplete="nickname" placeholder="אפשר גם בלי שם">
+    <label for="cText">תגובה</label>
+    <textarea id="cText" name="text" rows="4" maxlength="2000" required></textarea>
+    <div class="c-hp" aria-hidden="true">
+      <label for="cWebsite">אתר</label>
+      <input id="cWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="c-row">
+      <button type="submit" class="c-send">שליחה</button>
+      <p class="c-status" id="cStatus" role="status" aria-live="polite"></p>
+    </div>
+    <p class="c-note">אנא אל תשתפו פרטים מזהים או מידע רפואי אישי.</p>
+  </form>
+
+  <ol class="c-list" id="commentList" aria-label="תגובות קודמות"></ol>
+  <p class="c-empty" id="commentEmpty" hidden>עדיין אין תגובות. אפשר להיות הראשונים.</p>
+</section>
+
 <div class="closing">
   <p>חרדה היא לא חולשה, ובקשת עזרה היא צעד של כוח.<br>אתם לא לבד בזה.</p>
 </div>
@@ -495,6 +549,78 @@
   const toTop = document.getElementById('toTop');
   addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 700), {passive:true});
   toTop.addEventListener('click', () => { scrollTo({top:0}); document.querySelector('h1').focus?.(); });
+  // comments
+  (function(){
+    const API = '/api/comments';
+    const form = document.getElementById('commentForm');
+    const list = document.getElementById('commentList');
+    const empty = document.getElementById('commentEmpty');
+    const status = document.getElementById('cStatus');
+    const send = form.querySelector('.c-send');
+    const fmt = new Intl.DateTimeFormat('he-IL', {dateStyle:'medium', timeStyle:'short'});
+    let adminKey = null;
+    try {
+      if (new URLSearchParams(location.search).has('admin')) {
+        adminKey = sessionStorage.getItem('adminKey') || prompt('סיסמת ניהול תגובות:');
+        if (adminKey) sessionStorage.setItem('adminKey', adminKey);
+      }
+    } catch (e) {}
+
+    function setStatus(msg, err){ status.textContent = msg; status.classList.toggle('err', !!err); }
+
+    function render(comments){
+      list.replaceChildren(...comments.slice().reverse().map(c => {
+        const li = document.createElement('li'); li.className = 'c-item';
+        const meta = document.createElement('div'); meta.className = 'c-meta';
+        const b = document.createElement('b'); b.textContent = c.name;
+        const t = document.createElement('time'); t.dateTime = c.createdAt; t.textContent = fmt.format(new Date(c.createdAt));
+        meta.append(b, t);
+        if (adminKey) {
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'c-del'; del.textContent = 'מחיקה';
+          del.addEventListener('click', async () => {
+            if (!confirm('למחוק את התגובה?')) return;
+            const r = await fetch(API + '?id=' + encodeURIComponent(c.id), {method:'DELETE', headers:{'x-admin-key': adminKey}});
+            if (r.ok) load(); else { alert('המחיקה נכשלה (סיסמה שגויה?)'); try{sessionStorage.removeItem('adminKey')}catch(e){} }
+          });
+          meta.append(del);
+        }
+        const p = document.createElement('p'); p.textContent = c.text;
+        li.append(meta, p);
+        return li;
+      }));
+      empty.hidden = comments.length > 0;
+    }
+
+    async function load(){
+      try {
+        const r = await fetch(API, {cache:'no-store'});
+        if (!r.ok) throw new Error(r.status);
+        render((await r.json()).comments || []);
+      } catch (e) {
+        empty.hidden = false;
+        empty.textContent = 'לא הצלחנו לטעון את התגובות כרגע.';
+      }
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      if (!String(data.text || '').trim()) { setStatus('כתבו תגובה לפני השליחה.', true); form.text.focus(); return; }
+      send.disabled = true; setStatus('שולחים…');
+      try {
+        const r = await fetch(API, {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(data)});
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(out.error || (r.status === 429 ? 'יותר מדי שליחות, נסו שוב בעוד דקה.' : 'השליחה נכשלה.'));
+        form.text.value = '';
+        setStatus('תודה! התגובה פורסמה.');
+        load();
+      } catch (err) {
+        setStatus(err.message || 'השליחה נכשלה.', true);
+      } finally { send.disabled = false; }
+    });
+
+    load();
+  })();
 </script>
 </body>
 </html>
