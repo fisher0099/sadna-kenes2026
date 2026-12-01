@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חרדת פרידה – מידע להורים ולמבוגרים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Tokens ===== */
+  :root{
+    --bg:#faf7f2; --surface:#ffffff; --surface-2:#f2ece3;
+    --ink:#2b2a28; --ink-soft:#57534d; --line:#e4dccf;
+    --accent:#3a7064; --on-accent:#ffffff; --accent-soft:#dcebe6;
+    --warm:#a0522c; --warm-soft:#f6e3d6;
+    --focus:#2f6fd6;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(60,50,30,.06);
+    --r-sm:10px; --r-md:14px; --r-pill:999px;
+    --s-1:8px; --s-2:12px; --s-3:16px; --s-4:24px; --s-5:40px; --s-6:64px;
+    --measure:68ch;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#1b1d1c; --surface:#242725; --surface-2:#2d312f;
+      --ink:#ece8e1; --ink-soft:#bdb7ad; --line:#3a3f3c;
+      --accent:#7cc0b1; --on-accent:#10211d; --accent-soft:#23403a;
+      --warm:#e09a72; --warm-soft:#3d2c22; --focus:#8ab4ff;
+      --shadow:none; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1b1d1c; --surface:#242725; --surface-2:#2d312f;
+    --ink:#ece8e1; --ink-soft:#bdb7ad; --line:#3a3f3c;
+    --accent:#7cc0b1; --on-accent:#10211d; --accent-soft:#23403a;
+    --warm:#e09a72; --warm-soft:#3d2c22; --focus:#8ab4ff;
+    --shadow:none; color-scheme:dark;
+  }
+
+  /* ===== Base ===== */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Assistant","Segoe UI","Arial Hebrew",Arial,sans-serif;font-size:1.1rem;line-height:1.75}
+  .wrap{max-width:780px;margin:0 auto;padding-inline:20px;padding-block:0 var(--s-6)}
+  h1,h2,h3{line-height:1.25;margin:0 0 .5em;text-wrap:balance}
+  h1,h2{font-family:"Frank Ruhl Libre","David",Georgia,serif}
+  h2{font-size:clamp(1.55rem,3.6vw,2rem)}
+  h3{font-size:1.15rem;font-weight:700}
+  p{margin:0 0 1em;max-width:var(--measure)}
+  a{color:var(--accent);text-underline-offset:3px}
+  strong{font-weight:700}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+
+  .skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--accent);color:var(--on-accent);
+    padding:8px 16px;border-radius:var(--r-sm);z-index:20;text-decoration:none;font-weight:700}
+  .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+
+  /* ===== Hero ===== */
+  .hero{padding-block:var(--s-6) var(--s-5)}
+  .eyebrow{color:var(--accent);font-weight:700;font-size:.95rem;margin-bottom:var(--s-1)}
+  .hero h1{font-size:clamp(2.4rem,7vw,3.6rem);margin-bottom:.3em}
+  .lede{font-size:1.25rem;color:var(--ink-soft);max-width:42ch}
+  .summary{margin-top:var(--s-4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:var(--s-3) var(--s-4);box-shadow:var(--shadow)}
+  .summary h2{font-family:inherit;font-size:1rem;color:var(--accent);margin-bottom:var(--s-1)}
+  .summary ul{margin:0;padding-inline-start:1.2em}
+  .summary li{margin-bottom:4px}
+
+  /* ===== TOC ===== */
+  nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
+    border-block:1px solid var(--line);margin-inline:-20px;padding-inline:20px}
+  nav.toc ol{list-style:none;margin:0;padding-block:var(--s-2);display:flex;gap:var(--s-1);
+    overflow-x:auto;scrollbar-width:none}
+  nav.toc ol::-webkit-scrollbar{display:none}
+  nav.toc a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink-soft);font-size:.95rem;
+    padding:6px 14px;border-radius:var(--r-pill);border:1px solid var(--line)}
+  nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+  nav.toc a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+  /* ===== Sections & components ===== */
+  section{padding-block:var(--s-5) var(--s-1);scroll-margin-top:72px}
+  .num{display:block;font-family:"Assistant",sans-serif;font-size:.9rem;font-weight:700;color:var(--warm);margin-bottom:4px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-4);box-shadow:var(--shadow)}
+  .card > :last-child{margin-bottom:0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--s-3)}
+  .mt{margin-top:var(--s-4)}
+  .callout{background:var(--accent-soft);border-radius:var(--r-md);padding:var(--s-3) var(--s-4);margin-block:var(--s-4)}
+  .callout.warm{background:var(--warm-soft)}
+  .callout > strong{display:block;margin-bottom:4px}
+  .callout p:last-child{margin-bottom:0}
+
+  .compare h3{display:flex;align-items:center;gap:var(--s-1)}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  ul.clean{padding-inline-start:1.2em;margin:0}
+  ul.clean li{margin-bottom:.35em}
+
+  /* ages */
+  .ages{display:grid;gap:var(--s-1);list-style:none;padding:0;margin:0}
+  .age{display:grid;grid-template-columns:130px 1fr;gap:var(--s-3);padding:var(--s-2) var(--s-3);background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r-sm)}
+  .age b{color:var(--accent)}
+  @media (max-width:520px){.age{grid-template-columns:1fr;gap:0}}
+
+  /* symptoms */
+  .symptoms{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-1)}
+  .symptoms label{display:flex;gap:var(--s-2);align-items:flex-start;padding:var(--s-2) var(--s-3);background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;min-height:48px}
+  .symptoms input{margin-top:6px;accent-color:var(--accent);width:20px;height:20px;flex:none}
+  .symptoms label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .symptoms label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+  .tally-row{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;margin-top:var(--s-3)}
+  .tally{font-weight:700;color:var(--ink-soft);margin:0}
+  .btn-link{font:inherit;font-size:.95rem;background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:4px}
+
+  /* cycle */
+  .cycle svg{display:block;margin:0 auto;width:100%;max-width:560px;height:auto}
+  .cycle text{font-family:"Assistant",Arial,sans-serif;fill:var(--ink)}
+  .node{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+  .node.hl{fill:var(--warm-soft);stroke:var(--warm)}
+  .arrow{stroke:var(--ink-soft);stroke-width:1.6;fill:none}
+  .arrowhead{fill:var(--ink-soft)}
+  .steps{display:none;list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{position:relative;padding:var(--s-2) var(--s-3);background:var(--surface-2);border-radius:var(--r-sm);
+    font-weight:700;counter-increment:s;display:flex;gap:var(--s-2);align-items:baseline}
+  .steps li::before{content:counter(s);color:var(--accent)}
+  .steps li small{font-weight:400;color:var(--ink-soft)}
+  .steps li.hl{background:var(--warm-soft);outline:1.5px solid var(--warm)}
+  .steps li + li{margin-top:22px}
+  .steps li + li::after{content:"↓";position:absolute;top:-24px;inset-inline-start:50%;color:var(--ink-soft)}
+  .steps .back{font-weight:400;color:var(--ink-soft);background:none;padding-block:4px;justify-content:center}
+  .steps .back::before{content:none}
+  @media (max-width:600px){.cycle svg{display:none}.steps{display:block}}
+
+  /* tabs */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--s-3)}
+  .tabs button{font:inherit;font-weight:700;padding:8px 18px;min-height:44px;border-radius:var(--r-pill);border:1px solid var(--line);
+    background:var(--surface);color:var(--ink-soft);cursor:pointer}
+  .tabs button:hover{border-color:var(--accent);color:var(--accent)}
+  .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .tip{display:grid;grid-template-columns:36px 1fr;gap:var(--s-2);padding-block:var(--s-3);border-bottom:1px solid var(--line)}
+  .tip:first-child{padding-top:0}
+  .tip:last-child{border-bottom:none;padding-bottom:0}
+  .tip .n{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+  .tip p{margin:0;color:var(--ink-soft)}
+  .tip h3{margin:0 0 2px}
+
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3);margin-top:var(--s-4)}
+  .dodont .callout{margin:0}
+  .dodont ul{margin:0;padding-inline-start:1.2em}
+  @media (max-width:620px){.dodont{grid-template-columns:1fr}}
+
+  /* faq */
+  details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:var(--s-1)}
+  summary{cursor:pointer;font-weight:700;padding:var(--s-2) var(--s-3);list-style:none;display:flex;gap:var(--s-1);min-height:48px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";width:1em;flex:none;color:var(--accent);font-size:1.2em}
+  details[open] summary::before{content:"−"}
+  details > div{padding:0 var(--s-3) var(--s-3);padding-inline-start:calc(var(--s-3) + 1em + var(--s-1));color:var(--ink-soft)}
+
+  /* closing + footer */
+  .closing{text-align:center;padding-block:var(--s-5) 0}
+  .closing p{margin-inline:auto;font-size:1.2rem;font-family:"Frank Ruhl Libre","David",serif}
+  footer{margin-top:var(--s-5);padding-top:var(--s-4);border-top:1px solid var(--line);font-size:.95rem;color:var(--ink-soft)}
+  .help-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-2);margin-block:var(--s-3)}
+  .help-lines div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-2) var(--s-3);color:var(--ink)}
+  .help-lines b{display:block;font-size:1.25rem;color:var(--accent)}
+
+  .to-top{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;
+    width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+    font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+  .to-top.show{opacity:1;pointer-events:auto}
+
+  @media print{
+    nav.toc,.tabs,.to-top,.skip,.btn-link{display:none!important}
+    [role="tabpanel"]{display:block!important;margin-bottom:16px}
+    details > div{display:block}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">דף מידע פסיכו-חינוכי</div>
+  <h1>חרדת פרידה</h1>
+  <p class="lede">מה זה, מתי זה חלק טבעי מההתפתחות, מתי כדאי לפנות לעזרה – ואיך אפשר לעזור לילד (או לעצמנו) להרגיש בטוחים גם כשנפרדים.</p>
+  <aside class="summary" aria-labelledby="sum-h">
+    <h2 id="sum-h">בקצרה</h2>
+    <ul>
+      <li>חרדת פרידה בגיל הרך היא <strong>תקינה</strong> ומעידה על קשר קרוב.</li>
+      <li>היא הופכת לבעיה כשהיא עזה, מתמשכת ופוגעת בתפקוד.</li>
+      <li><strong>הימנעות מחזקת את החרדה</strong>; פרידות הדרגתיות ותומכות מחלישות אותה.</li>
+      <li>יש טיפולים יעילים – גם דרך הדרכת הורים בלבד.</li>
+    </ul>
+  </aside>
+</header>
+
+<nav class="toc" aria-label="תוכן העניינים">
+  <ol>
+    <li><a href="#what">מה זה</a></li>
+    <li><a href="#normal">התפתחות תקינה</a></li>
+    <li><a href="#signs">סימנים</a></li>
+    <li><a href="#cycle">מעגל החרדה</a></li>
+    <li><a href="#help">איך עוזרים</a></li>
+    <li><a href="#treatment">טיפול</a></li>
+    <li><a href="#faq">שאלות נפוצות</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section id="what" aria-labelledby="h-what">
+  <span class="num">01</span>
+  <h2 id="h-what">מה זו חרדת פרידה?</h2>
+  <p>חרדת פרידה היא תחושת פחד, דאגה או מצוקה סביב היפרדות מאדם קרוב – לרוב הורה או דמות מטפלת. במרכזה עומדת מחשבה כמו <em>"משהו רע יקרה לי או לו/לה כשלא נהיה יחד"</em>.</p>
+  <p>חשוב לדעת: <strong>חרדת פרידה מסוימת היא תקינה ואף בריאה.</strong> היא מעידה על קשר רגשי (התקשרות) משמעותי בין הילד לדמויות הקרובות לו. היא הופכת לבעיה רק כשהיא עזה מהצפוי לגיל, נמשכת לאורך זמן ופוגעת בתפקוד היומיומי.</p>
+  <div class="callout">
+    <strong>במילים פשוטות</strong>
+    <p>החרדה היא "מערכת אזעקה" שנועדה לשמור עלינו. אצל חלק מהילדים והמבוגרים האזעקה רגישה במיוחד – היא נדלקת גם כשאין סכנה אמיתית.</p>
+  </div>
+</section>
+
+<section id="normal" aria-labelledby="h-normal">
+  <span class="num">02</span>
+  <h2 id="h-normal">חרדת פרידה לאורך ההתפתחות</h2>
+  <p>חרדת פרידה מופיעה באופן טבעי בשלבים מסוימים, ובדרך כלל נחלשת בהדרגה:</p>
+  <ul class="ages">
+    <li class="age"><b>6–8 חודשים</b><span>התינוק מתחיל להבחין בין מוכרים לזרים. בכי כשההורה יוצא מהחדר הוא סימן התפתחותי צפוי.</span></li>
+    <li class="age"><b>10–18 חודשים</b><span>שיא אופייני. התינוק כבר מבין שההורה קיים גם כשאינו נראה – אבל עדיין לא בטוח שיחזור.</span></li>
+    <li class="age"><b>2–4 שנים</b><span>מעברים כמו כניסה לגן מעוררים מחאה ובכי, שבדרך כלל נרגעים תוך דקות אחרי שההורה הולך ומתמעטים תוך שבועות.</span></li>
+    <li class="age"><b>גיל בית ספר</b><span>רוב הילדים נפרדים בקלות יחסית. חרדה עשויה לחזור זמנית במצבי לחץ: מעבר דירה, לידת אח, גירושין, מחלה או אובדן.</span></li>
+    <li class="age"><b>מתבגרים ומבוגרים</b><span>חרדת פרידה יכולה להופיע גם בבגרות – כדאגה מוגזמת לבן/בת זוג או לילדים, וקושי להיות לבד.</span></li>
+  </ul>
+
+  <div class="grid2 compare mt">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--accent)" aria-hidden="true"></span>חרדת פרידה צפויה</h3>
+      <ul class="clean">
+        <li>מתאימה לגיל ולשלב ההתפתחותי</li>
+        <li>נרגעת זמן קצר אחרי הפרידה</li>
+        <li>הילד מצליח ליהנות ולתפקד בלי ההורה</li>
+        <li>פוחתת בהדרגה עם הזמן וההרגל</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--warm)" aria-hidden="true"></span>כשכדאי לשים לב</h3>
+      <ul class="clean">
+        <li>עוצמה גבוהה מהמצופה לגיל</li>
+        <li>נמשכת שבועות רבים (4 שבועות ומעלה אצל ילדים)</li>
+        <li>מובילה להימנעות – מגן, מבית ספר, מחברים, משינה לבד</li>
+        <li>פוגעת בתפקוד של הילד או של המשפחה</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="signs" aria-labelledby="h-signs">
+  <span class="num">03</span>
+  <h2 id="h-signs">סימנים נפוצים</h2>
+  <p>אלה הסימנים המאפיינים הפרעת חרדת פרידה. אפשר לסמן את מה שמוכר לכם – <strong>זה אינו כלי אבחון</strong>, אלא דרך לעשות סדר ולהביא מידע מסודר לשיחה עם איש מקצוע. הסימונים לא נשמרים ולא נשלחים לשום מקום.</p>
+  <ul class="symptoms" id="symptoms" aria-describedby="tally">
+    <li><label><input type="checkbox">מצוקה רבה כשצפויה פרידה מהבית או מדמות קרובה, או כשהיא מתרחשת</label></li>
+    <li><label><input type="checkbox">דאגה מתמשכת שמשהו רע (מחלה, תאונה, מוות) יקרה לדמות הקרובה</label></li>
+    <li><label><input type="checkbox">דאגה שאירוע כלשהו (הלכות לאיבוד, חטיפה) יגרום לפרידה</label></li>
+    <li><label><input type="checkbox">סירוב או התנגדות לצאת מהבית – לגן, לבית הספר, לחוגים</label></li>
+    <li><label><input type="checkbox">פחד להישאר לבד בבית או בלי מבוגר קרוב בסביבה</label></li>
+    <li><label><input type="checkbox">קושי או סירוב לישון מחוץ לבית או בלי שההורה קרוב</label></li>
+    <li><label><input type="checkbox">חלומות רעים חוזרים על פרידה</label></li>
+    <li><label><input type="checkbox">תלונות גופניות (כאבי בטן, כאבי ראש, בחילה) לפני פרידה או בזמנה</label></li>
+  </ul>
+  <div class="tally-row">
+    <p class="tally" id="tally" aria-live="polite">לא סומנו סימנים</p>
+    <button type="button" class="btn-link" id="reset" hidden>ניקוי הסימונים</button>
+  </div>
+  <div class="callout warm">
+    <strong>מתי פונים לאבחון?</strong>
+    <p>כאשר כמה מהסימנים (בדרך כלל שלושה או יותר) קיימים לאורך זמן – לפחות 4 שבועות אצל ילדים ומתבגרים, ובדרך כלל כחצי שנה אצל מבוגרים – וגורמים למצוקה או לפגיעה בתפקוד. אבחון נעשה רק על ידי איש מקצוע.</p>
+  </div>
+</section>
+
+<section id="cycle" aria-labelledby="h-cycle">
+  <span class="num">04</span>
+  <h2 id="h-cycle">איך החרדה מתחזקת: מעגל ההימנעות</h2>
+  <p>כשהילד נמנע מהפרידה – או כשאנחנו, ההורים, עוזרים לו להימנע – החרדה יורדת מיד. ההקלה הזו מרגישה טוב, אבל היא "מלמדת" את המוח שהפרידה באמת מסוכנת. כך, בפעם הבאה, החרדה חזקה יותר.</p>
+  <figure class="cycle card" style="margin:0">
+    <svg viewBox="0 0 560 360" role="img" aria-labelledby="cycle-cap">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+        </marker>
+      </defs>
+      <rect class="node" x="200" y="14" width="160" height="56" rx="12"/>
+      <text x="280" y="48" text-anchor="middle" font-size="18" font-weight="700">מצב של פרידה</text>
+      <rect class="node" x="390" y="130" width="160" height="56" rx="12"/>
+      <text x="470" y="164" text-anchor="middle" font-size="18" font-weight="700">החרדה עולה</text>
+      <rect class="node hl" x="300" y="270" width="170" height="56" rx="12"/>
+      <text x="385" y="295" text-anchor="middle" font-size="18" font-weight="700">הימנעות</text>
+      <text x="385" y="315" text-anchor="middle" font-size="13">נשארים בבית / ההורה נשאר</text>
+      <rect class="node" x="90" y="270" width="170" height="56" rx="12"/>
+      <text x="175" y="304" text-anchor="middle" font-size="18" font-weight="700">הקלה זמנית</text>
+      <rect class="node" x="10" y="130" width="170" height="56" rx="12"/>
+      <text x="95" y="155" text-anchor="middle" font-size="18" font-weight="700">החרדה מתחזקת</text>
+      <text x="95" y="175" text-anchor="middle" font-size="13">"זה באמת מסוכן"</text>
+      <path class="arrow" d="M360,50 Q440,60 462,124" marker-end="url(#ah)"/>
+      <path class="arrow" d="M470,190 Q470,250 474,264" marker-end="url(#ah)"/>
+      <path class="arrow" d="M296,298 L266,298" marker-end="url(#ah)"/>
+      <path class="arrow" d="M130,266 Q96,230 96,192" marker-end="url(#ah)"/>
+      <path class="arrow" d="M100,126 Q120,60 196,46" marker-end="url(#ah)"/>
+    </svg>
+    <ol class="steps" aria-hidden="true">
+      <li>מצב של פרידה</li>
+      <li>החרדה עולה</li>
+      <li class="hl">הימנעות <small>נשארים בבית / ההורה נשאר</small></li>
+      <li>הקלה זמנית</li>
+      <li>החרדה מתחזקת <small>"זה באמת מסוכן"</small></li>
+      <li class="back">↺ וחוזר חלילה, בעוצמה גדולה יותר</li>
+    </ol>
+    <figcaption id="cycle-cap" class="sr-cap" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">מעגל ההימנעות: מצב של פרידה, החרדה עולה, הימנעות, הקלה זמנית, החרדה מתחזקת – וחוזר חלילה.</figcaption>
+  </figure>
+  <div class="callout">
+    <strong>הדרך החוצה</strong>
+    <p>לשבור את המעגל בנקודת ההימנעות: לחשוף את הילד לפרידות בהדרגה, בצעדים קטנים, עם תמיכה. כך המוח לומד מניסיון ש"הייתי בלי אמא/אבא – והכול היה בסדר".</p>
+  </div>
+</section>
+
+<section id="help" aria-labelledby="h-help">
+  <span class="num">05</span>
+  <h2 id="h-help">איך אפשר לעזור</h2>
+  <div class="tabs" role="tablist" aria-label="קהל יעד">
+    <button role="tab" id="t-kids" aria-controls="p-kids" aria-selected="true" tabindex="0">לילדים צעירים</button>
+    <button role="tab" id="t-school" aria-controls="p-school" aria-selected="false" tabindex="-1">לגיל בית ספר</button>
+    <button role="tab" id="t-adults" aria-controls="p-adults" aria-selected="false" tabindex="-1">למבוגרים</button>
+  </div>
+
+  <div class="card" role="tabpanel" id="p-kids" aria-labelledby="t-kids" tabindex="0">
+    <div class="tip"><span class="n" aria-hidden="true">1</span><div><h3>טקס פרידה קצר וקבוע</h3><p>חיבוק, משפט קבוע ("אני אוהבת אותך, אאסוף אותך אחרי ארוחת הצהריים") – והולכים. פרידה ממושכת מעצימה את החרדה.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">2</span><div><h3>לא להתגנב החוצה</h3><p>יציאה בלי להיפרד אולי חוסכת בכי עכשיו, אבל מלמדת את הילד שההורה עלול להיעלם בכל רגע – ומגבירה את הדריכות.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">3</span><div><h3>לקיים הבטחות</h3><p>לחזור בזמן שנאמר. עדיף לקשר את החזרה לאירוע מוכר ("אחרי המנוחה") ולא לשעה.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">4</span><div><h3>לתרגל פרידות קטנות</h3><p>להתחיל בפרידות קצרות במקומות מוכרים (סבתא, שכנה) ולהאריך בהדרגה.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">5</span><div><h3>חפץ מעבר</h3><p>בובה, תמונה משפחתית או פתק קטן בתיק יכולים לעזור לילד להרגיש קשר גם בזמן הפרידה.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">6</span><div><h3>לשדר רוגע וביטחון</h3><p>ילדים קוראים את הפנים שלנו. אם אנחנו מהססים או דואגים, הם מבינים שיש ממה לחשוש.</p></div></div>
+  </div>
+
+  <div class="card" role="tabpanel" id="p-school" aria-labelledby="t-school" tabindex="0" hidden>
+    <div class="tip"><span class="n" aria-hidden="true">1</span><div><h3>תיקוף + אמון</h3><p>הנוסחה המרכזית: "אני מבין/ה שקשה לך ומפחיד אותך, <strong>ואני סומך/ת עלייך שתוכל/י להתמודד</strong>". גם הרגש וגם היכולת.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">2</span><div><h3>לצמצם היענות לחרדה</h3><p>הורים מתאימים את עצמם באהבה – נשארים בבית, עונים לעשרות הודעות, ישנים עם הילד. בהדרגה ובתיאום מראש, מצמצמים את ההתאמות האלה.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">3</span><div><h3>לשמור על הלימודים</h3><p>היעדרות מבית הספר מקלה בטווח הקצר אבל מקשה מאוד על החזרה. כדאי לשתף פעולה עם הצוות החינוכי ועם יועץ/ת בית הספר.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">4</span><div><h3>"סולם" של צעדים</h3><p>יחד עם הילד לבנות רשימת מצבים מהקל לקשה, ולהתקדם שלב אחר שלב. כל הצלחה – לציין ולשבח את המאמץ.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">5</span><div><h3>להגביל שאלות הרגעה</h3><p>"את בטוחה שתבואי?" שוב ושוב – הרגעה חוזרת מחזקת את הספק. אפשר לענות פעם אחת ואז: "כבר עניתי, ואני סומכת עלייך".</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">6</span><div><h3>שגרה צפויה</h3><p>שינה מספקת, בוקר לא לחוץ ולוח זמנים ידוע מורידים את רמת הדריכות הכללית.</p></div></div>
+  </div>
+
+  <div class="card" role="tabpanel" id="p-adults" aria-labelledby="t-adults" tabindex="0" hidden>
+    <div class="tip"><span class="n" aria-hidden="true">1</span><div><h3>לזהות את הדפוס</h3><p>מתי הדאגה מופיעה? מה המחשבות ("יקרה לו משהו", "אני לא אסתדר לבד")? כתיבה עוזרת לראות את הדפוס.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">2</span><div><h3>לבדוק את המחשבות</h3><p>מה הסבירות האמיתית? מה קרה בפעמים הקודמות? איך הייתי מתמודד/ת אם זה באמת היה קורה?</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">3</span><div><h3>לצמצם בדיקות והרגעה</h3><p>התקשרויות חוזרות, מעקב מיקום ובקשת הרגעה מורידים חרדה לרגע – ומחזקים אותה לאורך זמן. לצמצם בהדרגה.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">4</span><div><h3>לבנות עצמאות</h3><p>לתכנן בהדרגה זמן לבד, פעילויות עצמאיות וקשרים נוספים שמרחיבים את רשת הביטחון.</p></div></div>
+    <div class="tip"><span class="n" aria-hidden="true">5</span><div><h3>כלי ויסות גוף</h3><p>נשימה איטית, הרפיית שרירים ופעילות גופנית מורידים את עוררות מערכת העצבים.</p></div></div>
+  </div>
+
+  <div class="dodont">
+    <div class="callout">
+      <strong>כדאי לומר</strong>
+      <ul>
+        <li>"אני רואה שקשה לך. זה בסדר להרגיש ככה."</li>
+        <li>"אני יודע שאת מסוגלת."</li>
+        <li>"אחזור אחרי ארוחת הצהריים, כמו תמיד."</li>
+      </ul>
+    </div>
+    <div class="callout warm">
+      <strong>כדאי להימנע</strong>
+      <ul>
+        <li>"אין לך ממה לפחד, די לבכות."</li>
+        <li>"טוב, נשאר היום בבית."</li>
+        <li>"אם תבכה אמא תהיה עצובה."</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="treatment" aria-labelledby="h-treat">
+  <span class="num">06</span>
+  <h2 id="h-treat">טיפול</h2>
+  <p>חרדת פרידה מגיבה היטב לטיפול, ורוב הילדים והמבוגרים משתפרים משמעותית.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>טיפול קוגניטיבי-התנהגותי (CBT)</h3>
+      <p>הטיפול המבוסס ביותר מחקרית. כולל הבנת החרדה, זיהוי מחשבות מפחידות ו<strong>חשיפה הדרגתית</strong> למצבי פרידה.</p>
+    </div>
+    <div class="card">
+      <h3>הדרכת הורים</h3>
+      <p>תוכניות כמו <strong>SPACE</strong> עובדות דרך ההורים בלבד: מלמדות להגיב בתמיכה ולצמצם בהדרגה את ההיענות לחרדה. יעיל גם כשהילד לא משתף פעולה.</p>
+    </div>
+    <div class="card">
+      <h3>טיפול תרופתי</h3>
+      <p>במקרים מסוימים, בעיקר כשהחרדה קשה, פסיכיאטר/ית עשוי/ה להמליץ על טיפול תרופתי בשילוב טיפול רגשי.</p>
+    </div>
+  </div>
+  <div class="callout warm">
+    <strong>למי פונים?</strong>
+    <p>רופא/ת ילדים או משפחה, פסיכולוג/ית חינוכי/ת או יועץ/ת בית הספר, מרפאת בריאות נפש דרך קופת החולים, או פסיכולוג/ית קליני/ת.</p>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="h-faq">
+  <span class="num">07</span>
+  <h2 id="h-faq">שאלות נפוצות</h2>
+  <details><summary>האם אשמתי שלילד שלי יש חרדת פרידה?</summary>
+    <div>לא. חרדת פרידה נובעת משילוב של מזג מולד, גנטיקה, אירועי חיים ולמידה. התגובות שלנו יכולות לחזק או להחליש את החרדה – וזו בדיוק החדשה הטובה: יש לנו השפעה ויכולת לעזור.</div></details>
+  <details><summary>זה יעבור מעצמו?</summary>
+    <div>חרדת פרידה התפתחותית בדרך כלל חולפת. כשהחרדה עזה ומתמשכת, ובמיוחד כשיש הימנעות, היא נוטה להתקבע – ולכן כדאי לא לחכות ולפנות לייעוץ מוקדם.</div></details>
+  <details><summary>הילד בוכה כל בוקר בגן. מה לעשות?</summary>
+    <div>להיפרד בקצרה ובחום, לסמוך על הצוות ולשאול אחר כך כמה זמן נמשך הבכי. אם הילד נרגע תוך דקות ומשחק – זה תקין. אם הבכי נמשך זמן רב, או לא משתפר אחרי כמה שבועות, כדאי להתייעץ.</div></details>
+  <details><summary>מותר לתת לו לישון איתנו?</summary>
+    <div>אין תשובה אחת לכל משפחה. אם זו בחירה משפחתית – בסדר. אם זה קורה רק כי הילד לא מצליח להירדם לבד מפחד, כדאי לבנות תוכנית הדרגתית לחזרה לחדר שלו.</div></details>
+  <details><summary>האם גם מבוגרים יכולים לסבול מחרדת פרידה?</summary>
+    <div>כן. אצל מבוגרים היא מתבטאת בדאגה מוגזמת לבני משפחה, קושי להיות לבד או צורך תמידי לדעת היכן נמצאים הקרובים. גם אצל מבוגרים היא מגיבה היטב לטיפול.</div></details>
+</section>
+
+<div class="closing">
+  <p>חרדה היא לא חולשה, ובקשת עזרה היא צעד של כוח.<br>אתם לא לבד בזה.</p>
+</div>
+
+</main>
+
+<footer>
+  <p><strong>הבהרה:</strong> דף זה נועד למידע כללי בלבד ואינו מחליף אבחון או ייעוץ מקצועי. אם אתם מודאגים לגבי ילדכם או לגבי עצמכם, פנו לאיש מקצוע בתחום בריאות הנפש.</p>
+  <div class="help-lines" aria-label="קווי סיוע">
+    <div><b>1201</b>ער"ן – עזרה ראשונה נפשית, טלפונית</div>
+    <div><b>sahar.org.il</b>סה"ר – תמיכה רגשית בצ'אט</div>
+    <div><b>101 / 100</b>בסכנה מיידית – מד"א / משטרה</div>
+  </div>
+</footer>
+
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="חזרה לראש הדף">↑</button>
+
+<script>
+  // symptom tally
+  const boxes = [...document.querySelectorAll('#symptoms input')];
+  const tally = document.getElementById('tally');
+  const reset = document.getElementById('reset');
+  function updateTally(){
+    const n = boxes.filter(x => x.checked).length;
+    tally.textContent = n === 0 ? 'לא סומנו סימנים'
+      : n === 1 ? 'סומן סימן אחד מתוך 8'
+      : `סומנו ${n} סימנים מתוך 8` + (n >= 3 ? ' – כדאי לשקול התייעצות עם איש מקצוע' : '');
+    reset.hidden = n === 0;
+  }
+  boxes.forEach(b => b.addEventListener('change', updateTally));
+  reset.addEventListener('click', () => { boxes.forEach(b => b.checked = false); updateTally(); boxes[0].focus(); });
+
+  // tabs (WAI-ARIA pattern; RTL: ArrowLeft = next)
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function select(tab, focus){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const map = {ArrowLeft: i + 1, ArrowRight: i - 1, Home: 0, End: tabs.length - 1};
+      if (!(e.key in map)) return;
+      e.preventDefault();
+      select(tabs[(map[e.key] + tabs.length) % tabs.length], true);
+    });
+  });
+
+  // active TOC link
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(a => {
+        const on = a.hash === '#' + en.target.id;
+        if (on) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({block:'nearest', inline:'nearest'}); }
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, {rootMargin: '-30% 0px -60% 0px'});
+  document.querySelectorAll('main section').forEach(s => io.observe(s));
+
+  // back to top
+  const toTop = document.getElementById('toTop');
+  addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 700), {passive:true});
+  toTop.addEventListener('click', () => { scrollTo({top:0}); document.querySelector('h1').focus?.(); });
+</script>
+</body>
+</html>
